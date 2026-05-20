@@ -1,0 +1,196 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillPath Journey Tracker</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="Site header">
+      <a class="brand" href="#top">SkillPath</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#paths">Paths</a>
+        <a href="#tracker">Tracker</a>
+        <a href="#method">Method</a>
+      </nav>
+    </header>
+
+    <main class="app-shell" id="top">
+      <section class="hero" aria-label="Skill improvement platform">
+        <div class="hero__content">
+          <p class="eyebrow">SkillPath</p>
+          <h1>Track the journey. Improve the skill.</h1>
+          <p class="hero__copy">
+            A focused website for choosing skills, logging practice, reading your progress, and getting guidance for what to do next.
+          </p>
+          <div class="hero__actions" aria-label="Skill controls">
+            <label class="field">
+              <span>Focus skill</span>
+              <select id="skillSelect"></select>
+            </label>
+            <a class="primary-link" href="#tracker">Open tracker</a>
+            <button id="resetButton" class="icon-button" type="button" title="Reset selected skill" aria-label="Reset selected skill">
+              R
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="paths-band" id="paths" aria-label="Skill paths">
+        <div class="section-heading">
+          <p class="section-kicker">Skill paths</p>
+          <h2>Choose a lane and build momentum.</h2>
+        </div>
+        <div class="path-grid">
+          <article class="path-card">
+            <span>Coding</span>
+            <h3>Ship working projects</h3>
+            <p>Practice features, debugging, refactoring, and explanation until code becomes clearer.</p>
+            <button class="path-button" type="button" data-skill="coding">Select path</button>
+          </article>
+          <article class="path-card">
+            <span>Design</span>
+            <h3>Improve visual judgment</h3>
+            <p>Study layout, hierarchy, rhythm, and critique through focused interface practice.</p>
+            <button class="path-button" type="button" data-skill="design">Select path</button>
+          </article>
+          <article class="path-card">
+            <span>Communication</span>
+            <h3>Make ideas land</h3>
+            <p>Turn messy thoughts into clear writing, useful feedback, and confident conversations.</p>
+            <button class="path-button" type="button" data-skill="communication">Select path</button>
+          </article>
+          <article class="path-card">
+            <span>Fitness</span>
+            <h3>Build consistency</h3>
+            <p>Track repeatable sessions, recovery, confidence, and steady improvement over time.</p>
+            <button class="path-button" type="button" data-skill="fitness">Select path</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard" id="tracker" aria-label="Skill dashboard">
+        <aside class="summary" aria-label="Journey summary">
+          <div>
+            <p class="section-kicker">Selected skill</p>
+            <h2 id="skillTitle">Skill</h2>
+            <p id="skillDescription" class="summary__note"></p>
+          </div>
+          <div class="stats" aria-label="Skill statistics">
+            <div>
+              <strong id="levelStat">0%</strong>
+              <span>current level</span>
+            </div>
+            <div>
+              <strong id="hoursStat">0h</strong>
+              <span>practice logged</span>
+            </div>
+            <div>
+              <strong id="sessionsStat">0</strong>
+              <span>sessions</span>
+            </div>
+            <div>
+              <strong id="streakStat">0</strong>
+              <span>day streak</span>
+            </div>
+          </div>
+          <div class="meter" aria-label="Progress meter">
+            <span id="progressBar"></span>
+          </div>
+        </aside>
+
+        <div class="workspace">
+          <section class="panel controls-panel" aria-label="Update progress">
+            <div class="panel__heading">
+              <div>
+                <p class="section-kicker">Today</p>
+                <h3>Log practice</h3>
+              </div>
+              <span id="levelLabel" class="badge">Beginner</span>
+            </div>
+            <div class="control-grid">
+              <label>
+                <span>Current ability</span>
+                <input id="levelInput" type="range" min="0" max="100" step="5" />
+              </label>
+              <label>
+                <span>Practice minutes</span>
+                <input id="minutesInput" type="number" min="5" max="360" step="5" value="30" />
+              </label>
+              <label>
+                <span>Confidence</span>
+                <input id="confidenceInput" type="range" min="1" max="5" step="1" />
+              </label>
+            </div>
+            <textarea id="noteInput" rows="3" placeholder="What did you practice or notice today?"></textarea>
+            <button id="logButton" class="primary-button" type="button">Add session</button>
+          </section>
+
+          <section class="panel guidance-panel" aria-label="Skill guidance">
+            <div class="panel__heading">
+              <div>
+                <p class="section-kicker">Guidance</p>
+                <h3>Next best moves</h3>
+              </div>
+            </div>
+            <ol id="guidanceList" class="guidance-list"></ol>
+          </section>
+
+          <section class="panel chart-panel" aria-label="Journey chart">
+            <div class="panel__heading">
+              <div>
+                <p class="section-kicker">Journey</p>
+                <h3>Recent sessions</h3>
+              </div>
+              <span id="averageStat" class="badge">0 min avg</span>
+            </div>
+            <div id="chart" class="chart" aria-label="Practice minutes chart"></div>
+          </section>
+
+          <section class="panel milestones-panel" aria-label="Milestones">
+            <div class="panel__heading">
+              <div>
+                <p class="section-kicker">Milestones</p>
+                <h3>Path markers</h3>
+              </div>
+            </div>
+            <div id="milestoneList" class="milestone-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="method-band" id="method" aria-label="Skill improvement method">
+        <div class="section-heading">
+          <p class="section-kicker">Method</p>
+          <h2>Small sessions, visible progress, better choices.</h2>
+        </div>
+        <div class="method-grid">
+          <article>
+            <strong>01</strong>
+            <h3>Pick a focus</h3>
+            <p>One selected skill keeps attention clear enough to make progress visible.</p>
+          </article>
+          <article>
+            <strong>02</strong>
+            <h3>Log the work</h3>
+            <p>Minutes, confidence, and notes turn vague effort into a real practice history.</p>
+          </article>
+          <article>
+            <strong>03</strong>
+            <h3>Follow guidance</h3>
+            <p>Each skill path gives next moves that fit the kind of practice you are doing.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SkillPath</span>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
